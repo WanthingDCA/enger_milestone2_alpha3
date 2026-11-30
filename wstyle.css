@@ -9,6 +9,8 @@ header {
 }
 
 
+
+/*Wardrove Style, get it? Wstyle?*/
 .Home-page { /* Initial design logic for the other pages*/
     font-size: 1.5rem;
     color: magenta;
@@ -50,10 +52,10 @@ header {
   width: 250px; /*sidebar sizes. for editing later to make it look cleaner*/
   height: 100%;
   background-color: pink;
-  color: #222; /* Darker text for contrast on pink */
+  color: #222; 
   padding: 20px;
   box-sizing: border-box;
-  overflow-y: auto; /* Allows scrolling when categories fill up */
+  overflow-y: auto; /* Allows scrolling when categories fill up so its not a mess */
 }
 
 
@@ -64,7 +66,7 @@ header {
   padding: 10px 0;
 }
 
-/* LEFT DRAWER (Categories) */
+/* Left sidebar */
 .left-drawer {
   left: 0;
   transform: translateX(-250px); /* Hides the 250px panel off-screen, leaving the button visible */
@@ -85,7 +87,7 @@ header {
   font-family: cursive;
 }
 
-/* RIGHT DRAWER (Recents) */
+/* ride sidebar */
 .right-drawer {
   right: 0;
   transform: translateX(250px); /* hides the 250px panel off-screen to the right */
@@ -257,3 +259,19 @@ header {
   height: 30%;
   object-fit: contain;
 }
+
+/*--Jus closet formatting. Scrapped. couldn't get it to look nice */
+.closet-left {
+  
+  left: 150px;          
+  top: 50%;
+  transform: translateY(-50%); 
+  width: 260px;        
+  height: auto;
+  z-index: 10;         
+  pointer-events: none; 
+  border: white;
+  border-radius: 6px;
+}
+
+
