@@ -8,7 +8,9 @@ header {
     box-sizing: border-box;
 }
 
-
+.color_correction {
+    color: black;
+}
 
 /*Wardrove Style, get it? Wstyle?*/
 .Home-page { /* Initial design logic for the other pages*/
