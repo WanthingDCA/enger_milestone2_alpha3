@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wardrobe</title>
+  <link rel="stylesheet" href="wstyle.css"/>
+</head>
+
+
+<body style='background-image: url("Assets/main_background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;'>
+
+
+  <header>
+    <h1 class="professional_D">Wardrobe</h1>
+    <h1 class="Home-page" href="index.html">Home</h1>
+    <h1 class="About-page" href="">About</h1>
+  </header>
+    <!--Closet image-->
+  <!--<img src="Assets/open_closet.png" alt="Open closet" class="closet-left">-->
+  
+  <!-- Left Sidebar & Tab -->
+  <div id="leftDrawer" class="drawer left-drawer">
+    <div class="sidebar-content">
+      <h2>Categories</h2>
+
+      <div class="category-group">
+        <h3>Tops</h3>
+        <div id="topsList" class="saved-items"></div>
+      </div>
+
+      <div class="category-group">
+        <h3>Bottoms</h3>
+        <div id="bottomsList" class="saved-items"></div>
+      </div>
+
+      <div class="category-group">
+        <h3>Accessories</h3>
+        <div id="accessoriesList" class="saved-items"></div>
+      </div>
+    </div>
+    <button class="side_profile" onclick="toggleDrawer('leftDrawer')">Categories</button>
+  </div>
+
+  <!-- Right Sidebar & Tab -->
+  <div id="rightDrawer" class="drawer right-drawer">
+    <button class="rside_profile" onclick="toggleDrawer('rightDrawer')">Recents</button>
+    <div class="sidebar-content">
+      <h2>Recents</h2>
+      <div id="recentsList" class="recents-list"></div>
+      <br>
+      <h2>Looking for Inspiration</h2>
+      <a href="https://www.elle.com/uk/fashion/what-to-wear/a63235607/winter-outfit-ideas/"> Winter Look</a>
+      <a href="https://www.whowhatwear.com/classic-spring-fashion-items"> Spring Look</a>
+      <a href="https://www.vogue.com/article/affordable-summer-outfit-ideas">Summer Look</a>
+      <a href="https://www.whowhatwear.com/fashion/runway/fall-trend-shopping"> Fall Look</a>
+    </div>
+  </div>
+
+  <!-- Fit builder -->
+  <main class="outfits">
+    <!-- Accessory Slot -->
+    <div class="outfit-slot">
+      <label for="accessoryInput" class="upload-btn">+ Add Accessory</label>
+      <input type="file" id="accessoryInput" accept="image/*" hidden onchange="previewImage(this, 'accessoryPreview', 'accessoryText', 'accessoriesList')">
+      <div class="preview-container accessory-box">
+        <span id="accessoryText">No accessory selected</span>
+        <img id="accessoryPreview" alt="Accessory preview">
+      </div>
+    </div>
+
+    <!-- Shirt Slot -->
+    <div class="outfit-slot">
+      <label for="shirtInput" class="upload-btn">+ Add Tops</label>
+      <input type="file" id="shirtInput" accept="image/*" hidden onchange="previewImage(this, 'shirtPreview', 'shirtText', 'topsList')">
+      <div class="preview-container">
+        <span id="shirtText">No shirt selected</span>
+        <img id="shirtPreview" alt="Shirt preview">
+      </div>
+    </div>
+
+    <!-- Pants Slot -->
+    <div class="outfit-slot">
+      <label for="pantsInput" class="upload-btn">+ Add Bottoms</label>
+      <input type="file" id="pantsInput" accept="image/*" hidden onchange="previewImage(this, 'pantsPreview', 'pantsText', 'bottomsList')">
+      <div class="preview-container">
+        <span id="pantsText">No pants selected</span>
+        <img id="pantsPreview" alt="Pants preview">
+      </div>
+    </div>
+    <button class="save-outfit-btn" onclick="saveOutfit()">★ Save Outfit</button>
+  </main>
+
+   <script>
+    function toggleDrawer(drawerId) {
+      document.getElementById(drawerId).classList.toggle("open");
+    }
+    //Actually showing off the image on the site
+    function previewImage(input, previewId, textId, categoryListId) {
+      const file = input.files[0];
+      if (file) {
+        const imageUrl = URL.createObjectURL(file);
+        const preview = document.getElementById(previewId);
+        const text = document.getElementById(textId);
+
+        preview.src = imageUrl;
+        preview.style.display = "block";
+        text.style.display = "none";
+
+        const categoryList = document.getElementById(categoryListId);
+        const savedThumb = document.createElement("img");
+        savedThumb.src = imageUrl;
+        savedThumb.alt = file.name;
+        savedThumb.title = "Click to wear: " + file.name;
+
+        savedThumb.onclick = function () {
+          preview.src = imageUrl;
+          preview.style.display = "block";
+          text.style.display = "none";
+        };
+
+        categoryList.appendChild(savedThumb);
+      }
+    }
+
+    function saveOutfit() {
+      const accSrc = document.getElementById("accessoryPreview").style.display === "block" 
+        ? document.getElementById("accessoryPreview").src : "";
+      const shirtSrc = document.getElementById("shirtPreview").style.display === "block" 
+        ? document.getElementById("shirtPreview").src : "";
+      const pantsSrc = document.getElementById("pantsPreview").style.display === "block" 
+        ? document.getElementById("pantsPreview").src : "";
+
+      // Prevent saving if all three slots are empty
+      if (!accSrc && !shirtSrc && !pantsSrc) {
+        alert("Add at least one item before saving an outfit!");
+        return;
+      }
+
+      const recentsList = document.getElementById("recentsList");
+      const outfitCard = document.createElement("div");
+      outfitCard.className = "saved-outfit-card";
+      outfitCard.title = "Click to load this outfit";
+
+      // Add mini thumbnails for whichever slots were filled
+      [accSrc, shirtSrc, pantsSrc].forEach(src => {
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          outfitCard.appendChild(img);
+        }
+      });
+
+      // Clicking a saved outfit card loads all 3 pieces back into the main builder
+      outfitCard.onclick = function () {
+        loadSlot("accessoryPreview", "accessoryText", accSrc);
+        loadSlot("shirtPreview", "shirtText", shirtSrc);
+        loadSlot("pantsPreview", "pantsText", pantsSrc);
+      };
+
+      recentsList.prepend(outfitCard); // Puts newest outfit at the top
+      document.getElementById("rightDrawer").classList.add("open"); // Opens Recents to show it saved
+    }
+
+    function loadSlot(previewId, textId, src) {
+      const preview = document.getElementById(previewId);
+      const text = document.getElementById(textId);
+      if (src) {
+        preview.src = src;
+        preview.style.display = "block";
+        text.style.display = "none";
+      } else {
+        preview.src = "";
+        preview.style.display = "none";
+        text.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
