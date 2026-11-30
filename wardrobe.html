@@ -7,13 +7,22 @@
   <link rel="stylesheet" href="wstyle.css"/>
 </head>
 
-<body>
+
+<body style='background-image: url("Assets/main_background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;'>
+
+
   <header>
     <h1 class="professional_D">Wardrobe</h1>
     <h1 class="Home-page" href="index.html">Home</h1>
     <h1 class="About-page" href="">About</h1>
   </header>
-
+    <!--Closet image-->
+  <!--<img src="Assets/open_closet.png" alt="Open closet" class="closet-left">-->
+  
   <!-- Left Sidebar & Tab -->
   <div id="leftDrawer" class="drawer left-drawer">
     <div class="sidebar-content">
@@ -38,7 +47,6 @@
   </div>
 
   <!-- Right Sidebar & Tab -->
-  <  <!-- Right Sidebar & Tab -->
   <div id="rightDrawer" class="drawer right-drawer">
     <button class="rside_profile" onclick="toggleDrawer('rightDrawer')">Recents</button>
     <div class="sidebar-content">
@@ -46,10 +54,10 @@
       <div id="recentsList" class="recents-list"></div>
       <br>
       <h2>Looking for Inspiration</h2>
-      <a href=""> Winter Look</a>
-      <a href=""> Spring Look</a>
+      <a href="https://www.elle.com/uk/fashion/what-to-wear/a63235607/winter-outfit-ideas/"> Winter Look</a>
+      <a href="https://www.whowhatwear.com/classic-spring-fashion-items"> Spring Look</a>
       <a href="https://www.vogue.com/article/affordable-summer-outfit-ideas">Summer Look</a>
-      <a href=""> Fall Look</a>
+      <a href="https://www.whowhatwear.com/fashion/runway/fall-trend-shopping"> Fall Look</a>
     </div>
   </div>
 
@@ -91,7 +99,7 @@
     function toggleDrawer(drawerId) {
       document.getElementById(drawerId).classList.toggle("open");
     }
-
+    //Actually showing off the image on the site
     function previewImage(input, previewId, textId, categoryListId) {
       const file = input.files[0];
       if (file) {
